@@ -12,11 +12,11 @@ like, here for a game.
   clues). Keys, the terminal's other screen and random numbers are
   t-libs' `term` and `rand`.
 - `tests/run.sh` runs what CI runs: `t check --deny-warnings`, `t fmt
-  --check`, `t test`, and the transcript of `tests/input.txt` against
-  `tests/expected.txt`, both interpreted and compiled with `t build`, and
-  `tests/terminal.py` (needs python3), which plays `keys` on a
+  --check`, `t test`, which runs `main.run`, the transcript of
+  `tests/input.txt`, compiled, then the transcript again interpreted,
+  and `tests/terminal.py` (needs python3), which plays `keys` on a
   pseudo-terminal.
-  `BLESS=1` rewrites the expected transcript.
+  `t test --bless main.t` rewrites the transcript.
 - CI pins a `t` release (`t-version` + `t-sha256` in .github/workflows/t.yml, which calls forge's shared t-ci.yml); bump both after
   a t-lang release, from `gh release view vX.Y.Z -R lkurcak/t-lang --json
   assets`.
