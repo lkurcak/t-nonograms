@@ -63,13 +63,13 @@ game.
 t main.t                 # play, interpreted
 t build main.t && ./t-nonograms   # play, compiled through C: much faster
 tests/run.sh             # check: no warnings, formatted, `t test` passes,
-                         # and tests/input.txt gives tests/expected.txt,
+                         # and tests/input.txt gives what main.run says,
                          # interpreted and compiled
-BLESS=1 tests/run.sh     # rewrite tests/expected.txt
+t test --bless main.t    # rewrite main.run with what it prints now
 ```
 
 Big random puzzles (`new 20 20`) take seconds interpreted and milliseconds
 compiled.
 
-It needs `t` 0.66.0, the version CI pins (in `.github/workflows/t.yml`),
-and a C compiler for `t build`.
+It needs `t` 0.140.0 or later, for its transcript; CI pins one (in
+`.github/workflows/t.yml`). And a C compiler, for `t build`.
