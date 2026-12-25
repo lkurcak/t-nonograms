@@ -141,11 +141,7 @@ fn obey(
     s: &mut Session,
     words: &[&str],
 ) -> Result<bool, std::io::Error> {
-    let Some(first) = words.first() else { return Ok(true) };
-    let args = match words.split_at(1) {
-        Some((_, rest)) => rest,
-        None => core::slice::empty(),
-    };
+    let [first, args @ ..] = words else { return Ok(true) };
     match command(*first) {
         Some(Quit) => return Ok(false),
         Some(c) => run(out, input, s, c, args)?,
