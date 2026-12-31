@@ -24,12 +24,18 @@ def play(argv, keys, rows=24, cols=80):
     """Runs `argv` on a terminal `cols` by `rows`, typing `keys`, each a
     string, or a number of seconds to wait; gives its output, and how it
     stopped, and the terminal's settings before and after."""
+    # It starts once the terminal's size is set, and how it was is known.
+    ready, go = os.pipe()
     pid, fd = pty.fork()
     if pid == 0:
+        os.close(go)
+        os.read(ready, 1)
         os.execv(argv[0], argv)
+    os.close(ready)
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", rows, cols, 0, 0))
     before = termios.tcgetattr(fd)
-    out = b""
+    os.close(go)
+    out = bytearray()
 
     def read_for(seconds):
         nonlocal out
@@ -61,7 +67,8 @@ def play(argv, keys, rows=24, cols=80):
             os.kill(pid, 9)
             sys.exit("FAIL: the game didn't stop when told to")
         read_for(0.1)
-    read_for(0.2)
+    # What it wrote last, up to the terminal's end, which stops the read.
+    read_for(10)
     after = termios.tcgetattr(fd)
     os.close(fd)
     return out.decode("utf-8", "replace"), status, before, after
