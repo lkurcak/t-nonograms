@@ -1,7 +1,8 @@
-"""Plays `keys` on a pseudo-terminal: moves, fills, leaves with escape, and
-then solves a puzzle with the keys alone; checks that `keys` drew on the
-other screen and went back, and that the terminal's settings after are as
-before.
+"""Plays `keys` on a pseudo-terminal: moves, fills, leaves with escape,
+solves a puzzle with the keys alone, and presses every other key, off the
+board's edges too, leaving each of the three ways; checks that `keys` drew on
+the other screen and went back, that the terminal's settings after are as
+before, and where the cursor and the cells ended up.
 
     python3 -I tests/terminal.py tests/nonograms
 """
@@ -118,11 +119,22 @@ def main():
     # The plus, solved with the keys alone.
     plus = [(2, 0), (1, 1), (2, 1), (3, 1), (0, 2), (1, 2), (2, 2), (3, 2), (4, 2)]
     plus += [(1, 3), (2, 3), (3, 3), (2, 4)]
-    text, status, _, after = play([exe], ["play 1\n", "keys\n"] + moves(plus) + [0.3, "quit\n"])
+    text, status, _, after = play([exe], ["play 1\n", "keys\n", "".join(moves(plus)), 0.3, "quit\n"])
     check("it stopped cleanly", os.WIFEXITED(status) and os.WEXITSTATUS(status) == 0)
     check("solving it left keys", ESC + "[?1049l" in text)
     check("it said it's solved", "olved" in plain(text.split(ESC + "[?1049l")[-1]))
     check("the terminal's as it was", before == after)
+    # Off each edge and back, and each key that isn't an arrow, on the plus.
+    keys = [UP, LEFT, "x"] + [RIGHT] * 6 + ["x", DOWN, "f", "c"] + [DOWN] * 5 + ["f", "f", LEFT, "f", "u"]
+    keys += [LEFT, "f", LEFT, "x", ".", LEFT, "x"]
+    for leave in ("q", "\x03", ESC):
+        text, status, _, after = play([exe], ["play 1\n", "keys\n", "".join(keys), leave, 0.1, "quit\n"])
+        check("it stopped cleanly", os.WIFEXITED(status) and os.WEXITSTATUS(status) == 0)
+        frame = text.split(ESC + "[?1049l")[0].split(ESC + "[2J")[-1]
+        check("the cursor's on the cell", "1 | " + ESC + "[7mx" + ESC + "[0m . # . .  5" in frame)
+        back = plain(text.split(ESC + "[?1049l")[-1]).replace("\r", "")
+        want = "1 | x . . . x  1\n3 | . . . . .  2\n5 | . . . . .  3\n3 | . . . . .  4\n1 | x . # . .  5\n"
+        check("the board's what the keys said", want in back)
     print("terminal ok")
 
 

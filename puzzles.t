@@ -197,3 +197,13 @@ fn every_picture_has_one_solution() {
         }
     }
 }
+
+#[test]
+fn a_random_puzzle_needs_no_guess() {
+    for seed in 0..20u64 {
+        let p = random(&mut Rng::new(seed), 12, 9).unwrap();
+        let mut board = Board::new(p.width, p.height);
+        assert(solve::by_lines(&p, &mut board) == Spread::Settled);
+        assert_eq(&board.unknowns(), &0);
+    }
+}

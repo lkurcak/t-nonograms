@@ -472,3 +472,13 @@ fn hint(out: &mut Stdout, game: &mut Game) -> Result<(), std::io::Error> {
     game.board.set(step.x, step.y, step.cell);
     moved(out, game)
 }
+
+#[test]
+fn a_command_has_its_short_names() {
+    assert(command("h") == Some(Help) && command("?") == Some(Help));
+    assert(command("q") == Some(Quit) && command("exit") == Some(Quit));
+    assert(command("p") == Some(Play) && command("k") == Some(Keys));
+    assert(command("fill") == Some(Mark(Filled)));
+    assert(command("cross") == Some(Mark(Empty)));
+    assert(command("clear") == Some(Mark(Unknown)));
+}

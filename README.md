@@ -63,7 +63,7 @@ game.
 t main.t                 # play, interpreted
 t build main.t && ./t-nonograms   # play, compiled through C: much faster
 tests/run.sh             # check: no warnings, formatted, `t test` passes,
-                         # and tests/input.txt gives what main.run says,
+                         # and the inputs in main.run give what it says,
                          # interpreted and compiled
 t test --bless main.t    # rewrite main.run with what it prints now
 ```
