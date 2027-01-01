@@ -274,6 +274,8 @@ fn known_cells_pin_blocks() {
     solved(&[2usize], ".x...", "xx.#.");
     // A filled cell far right decides which block reaches it.
     solved(&[1usize, 1], "......#", ".....x#");
+    // The second block can't start just after a filled cell.
+    solved(&[1usize, 1], "..#.", "#x#x");
 }
 
 #[test]

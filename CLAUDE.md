@@ -13,7 +13,7 @@ like, here for a game.
   t-libs' `term` and `rand`.
 - `tests/run.sh` runs what CI runs: `t check --deny-warnings`, `t fmt
   --check`, `t test`, which runs `main.run`, the transcript of
-  `tests/input.txt`, compiled, then the transcript again interpreted,
+  `tests/input.txt`, `tests/more.txt` and a command line, compiled, then the transcript again interpreted,
   and `tests/terminal.py` (needs python3), which plays `keys` on a
   pseudo-terminal.
   `t test --bless main.t` rewrites the transcript.

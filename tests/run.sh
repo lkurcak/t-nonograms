@@ -1,8 +1,8 @@
 #!/bin/sh
 # Checks t-nonograms: it type-checks with no warnings, it's formatted, its
-# tests pass, with its transcript: what it prints for tests/input.txt is
-# what main.run says, compiled and interpreted; and `keys` plays on a
-# terminal (tests/terminal.py). Run from anywhere; `t` must be on PATH,
+# tests pass, with its transcript: what it prints for tests/input.txt,
+# tests/more.txt and on a command line is what main.run says, compiled and
+# interpreted; and `keys` plays on a terminal (tests/terminal.py). Run from anywhere; `t` must be on PATH,
 # and python3, for the terminal.
 # `t test --bless main.t` rewrites main.run with what it prints now.
 set -eu
